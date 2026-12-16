@@ -446,9 +446,9 @@ class MultitaskKitchenDomain(SingleArmEnv):
         self.cabinet_qpos_addrs = self.sim.model.get_joint_qpos_addr(self.cabinet_object.joints[0])        
 
         if self.task_id in [0, 3, 4, 5]:
-            self.sim.data.set_joint_qpos(self.button_object_1.joints[0], np.array([np.random.uniform(0.1, 0.3)]))
+            self.sim.data.set_joint_qpos(self.button_object_1.joints[0], np.random.uniform(0.1, 0.3))
         else:
-            self.sim.data.set_joint_qpos(self.button_object_1.joints[0], np.array([-0.4]))
+            self.sim.data.set_joint_qpos(self.button_object_1.joints[0], -0.4)
 
         self.obj_body_id = {}        
         for obj in self.objects:
@@ -684,7 +684,7 @@ class MultitaskKitchenDomain(SingleArmEnv):
                 self.steps += 1
 
             for _ in range(3):
-                self.sim.data.set_joint_qpos(self.cabinet_object.joints[0], np.array([-0.10]))
+                self.sim.data.set_joint_qpos(self.cabinet_object.joints[0], -0.10)
                 super().step(action)
                 self.steps += 1
 

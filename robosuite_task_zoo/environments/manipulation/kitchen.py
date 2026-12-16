@@ -366,7 +366,7 @@ class KitchenEnv(SingleArmEnv):
 
         self.serving_region_id = self.sim.model.body_name2id(self.serving_region.root_body)
         
-        self.sim.data.set_joint_qpos(self.button_object_1.joints[0], np.array([-0.4]))
+        self.sim.data.set_joint_qpos(self.button_object_1.joints[0], -0.4)
 
         self.obj_body_id = {}        
         for obj in self.objects:
