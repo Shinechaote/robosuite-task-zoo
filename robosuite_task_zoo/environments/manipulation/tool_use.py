@@ -378,7 +378,7 @@ class ToolUseEnvBase(SingleArmEnv):
 
         @sensor(modality=modality)
         def force_norm(obs_cache):
-            return np.linalg.norm(self.robots[0].ee_force - self.ee_force_bias)
+            return np.linalg.norm(self.robots[0].ee_force["right"] - self.ee_force_bias)
 
         sensors += [gripper_contact, force_norm]
         names += [f"{pf}contact", f"{pf}eef_force_norm"]
@@ -510,15 +510,15 @@ class ToolUseEnvBase(SingleArmEnv):
     def _pre_action(self, action, policy_step=False):
         super()._pre_action(action, policy_step=policy_step)
 
-        self._history_force_torque.push(np.hstack((self.robots[0].ee_force - self.ee_force_bias, self.robots[0].ee_torque - self.ee_torque_bias)))
-        self._recent_force_torque.append(np.hstack((self.robots[0].ee_force - self.ee_force_bias, self.robots[0].ee_torque - self.ee_torque_bias)))
+        self._history_force_torque.push(np.hstack((self.robots[0].ee_force["right"] - self.ee_force_bias, self.robots[0].ee_torque["right"] - self.ee_torque_bias)))
+        self._recent_force_torque.append(np.hstack((self.robots[0].ee_force["right"] - self.ee_force_bias, self.robots[0].ee_torque["right"] - self.ee_torque_bias)))
         
     def _post_action(self, action):
         reward, done, info = super()._post_action(action)
 
         if np.linalg.norm(self.ee_force_bias) == 0:
-            self.ee_force_bias = self.robots[0].ee_force
-            self.ee_torque_bias = self.robots[0].ee_torque
+            self.ee_force_bias = self.robots[0].ee_force["right"]
+            self.ee_torque_bias = self.robots[0].ee_torque["right"]
             
         return reward, done, info
         
@@ -531,7 +531,7 @@ class ToolUseEnvBase(SingleArmEnv):
         Returns:
             bool: True if contact is surpasses given threshold magnitude
         """
-        return np.linalg.norm(self.robots[0].ee_force - self.ee_force_bias) > self.contact_threshold
+        return np.linalg.norm(self.robots[0].ee_force["right"] - self.ee_force_bias) > self.contact_threshold
 
     
     def get_state_vector(self, obs):
